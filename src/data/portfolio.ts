@@ -357,7 +357,9 @@ export const projects: Project[] = [
       "Authentication and secure admin workflows powered by NextAuth.js.",
       "Integrated Cloudinary media uploads with campaign frame previews and downloadable creatives.",
       "Responsive admin dashboard designed to streamline day-to-day operations."
-    ]
+    ],
+    image: "/assets/images/projects/abvp.png",
+    icon: "/assets/images/projects/abvp-logo.png"
   },
   {
     slug: "fleekfiles",
@@ -405,7 +407,8 @@ export const projects: Project[] = [
       "Interactive, zoomable map of Maharashtra with hoverable ride markers.",
       "Search and filters by origin and destination.",
       "REST API integration with secure authentication headers."
-    ]
+    ],
+    image: "/assets/images/projects/hp.png"
   },
   {
     slug: "vaaar-management",
