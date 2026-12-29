@@ -73,7 +73,7 @@ export const metadata: Metadata = {
     siteName: "Shubham Maurya",
     title: "Shubham Maurya | Full-Stack Developer",
     description:
-      "Full-stack developer (MERN, Next.js, TypeScript, Laravel) in Mumbai, India. Creator of FlickDesk, FleekFiles, and Co-Founder of Nexbytes Technologies."
+      "Full-stack developer (MERN, Next.js, TypeScript, Laravel) in Mumbai, India. Creator of FlickDesk, FleekFiles, and Ex Intern At Sai Ashirwad Infomatia, Bhayendar."
   },
   twitter: {
     card: "summary_large_image",
