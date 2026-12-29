@@ -3,7 +3,9 @@ declare module "aos" {
     duration?: number;
     easing?: string;
     once?: boolean;
+    mirror?: boolean;
     offset?: number;
+    disable?: boolean | string | (() => boolean);
   };
 
   const AOS: {

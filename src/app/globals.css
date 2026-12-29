@@ -5,9 +5,9 @@
 :root {
   --bg-top: #fffef1;
   --bg-bottom: #f2e9c8;
-  --grid-line: rgba(14, 14, 14, 0.12);
+  --grid-line: rgba(14, 14, 14, 0.1);
   --text-main: #111111;
-  --text-soft: #3b3b3b;
+  --text-soft: #333333;
   --ink-strong: #0d0d0d;
   --accent-ink: #0d0d0d;
   --accent-border: #0d0d0d;
@@ -15,9 +15,9 @@
   --card-alt: #ffffff;
   --accent-main: #ffd400;
   --accent-alt: #ff8a00;
-  --accent-pop: #ff4d4d;
-  --accent-cool: #3aa8ff;
-  --header-bg: rgba(255, 255, 255, 0.88);
+  --accent-pop: #e63946;
+  --accent-cool: #2196f3;
+  --header-bg: rgba(255, 254, 241, 0.94);
   --shadow-accent: #0d0d0d;
   color-scheme: light;
 }
@@ -25,7 +25,7 @@
 html[data-theme="dark"] {
   --bg-top: #141414;
   --bg-bottom: #080808;
-  --grid-line: rgba(255, 255, 255, 0.08);
+  --grid-line: rgba(255, 255, 255, 0.07);
   --text-main: #f6f1d6;
   --text-soft: #e7ddb8;
   --ink-strong: #f5d10d;
@@ -35,15 +35,16 @@ html[data-theme="dark"] {
   --card-alt: #242424;
   --accent-main: #f5d10d;
   --accent-alt: #ff9234;
-  --accent-pop: #ff5d73;
+  --accent-pop: #ff6b7e;
   --accent-cool: #59b8ff;
-  --header-bg: rgba(14, 14, 14, 0.94);
+  --header-bg: rgba(16, 16, 16, 0.94);
   --shadow-accent: #000000;
   color-scheme: dark;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
@@ -51,10 +52,10 @@ body {
   overflow-x: hidden;
   background:
     linear-gradient(115deg, rgba(255, 212, 0, 0.12) 0%, transparent 28%),
-    linear-gradient(300deg, rgba(58, 168, 255, 0.14) 0%, transparent 30%),
+    linear-gradient(300deg, rgba(58, 168, 255, 0.12) 0%, transparent 30%),
     linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
   color: var(--text-main);
-  font-family: "Trebuchet MS", "Arial Black", "Avenir Next", sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
 }
 
 body::before {
@@ -66,6 +67,7 @@ body::before {
     linear-gradient(var(--grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 44px 44px;
+  pointer-events: none;
 }
 
 body::after {
@@ -74,32 +76,81 @@ body::after {
   inset: 0;
   z-index: -3;
   background:
-    linear-gradient(135deg, transparent 0 72%, rgba(255, 77, 77, 0.12) 72% 77%, transparent 77%),
-    linear-gradient(315deg, transparent 0 75%, rgba(58, 168, 255, 0.1) 75% 79%, transparent 79%);
+    linear-gradient(135deg, transparent 0 72%, rgba(255, 77, 77, 0.1) 72% 77%, transparent 77%),
+    linear-gradient(315deg, transparent 0 75%, rgba(58, 168, 255, 0.08) 75% 79%, transparent 79%);
+  pointer-events: none;
 }
 
 ::selection {
   background: var(--accent-cool);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-cool);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link:focus {
+  position: fixed;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  left: 0.75rem;
+  top: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--accent-main);
   color: var(--accent-ink);
+  border: 3px solid var(--accent-border);
+  box-shadow: 5px 5px 0 var(--shadow-accent);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
 }
 
 .section-shell {
   @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
 }
 
+.brutal-card,
 .glass-card {
   background: linear-gradient(180deg, var(--panel-main) 0%, var(--card-alt) 100%);
   border: 4px solid var(--ink-strong);
   border-radius: 0;
-  box-shadow: 10px 10px 0 var(--shadow-accent);
+  box-shadow: 8px 8px 0 var(--shadow-accent);
   transition:
     transform 180ms ease,
     box-shadow 180ms ease,
     background 180ms ease;
 }
 
+.brutal-card-static {
+  background: linear-gradient(180deg, var(--panel-main) 0%, var(--card-alt) 100%);
+  border: 4px solid var(--ink-strong);
+  border-radius: 0;
+  box-shadow: 8px 8px 0 var(--shadow-accent);
+}
+
 .section-kicker {
-  @apply inline-flex px-4 py-1 text-xs font-black uppercase tracking-[0.28em];
+  @apply inline-flex px-3.5 py-1 text-xs font-bold uppercase tracking-[0.22em];
+  font-family: var(--font-mono), monospace;
   background: var(--accent-main);
   border: 3px solid var(--accent-border);
   border-radius: 0;
@@ -108,20 +159,34 @@ body::after {
 }
 
 .section-title {
-  font-family: "Arial Black", "Trebuchet MS", sans-serif;
-  @apply text-4xl font-black uppercase sm:text-5xl;
+  font-family: var(--font-heading), var(--font-sans), sans-serif;
+  @apply text-3xl font-black uppercase sm:text-5xl;
   color: var(--text-main);
-  letter-spacing: 0.05em;
-  line-height: 0.95;
+  letter-spacing: 0.02em;
+  line-height: 1.02;
   text-shadow: 4px 4px 0 var(--accent-main);
 }
 
+html[data-theme="dark"] .section-title {
+  text-shadow: 4px 4px 0 rgba(245, 209, 13, 0.35);
+}
+
 .gradient-text {
-  background: linear-gradient(135deg, var(--accent-pop) 0%, var(--accent-alt) 32%, var(--accent-main) 68%, var(--accent-cool) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--accent-pop) 0%,
+    var(--accent-alt) 35%,
+    var(--accent-main) 68%,
+    var(--accent-cool) 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(4px 4px 0 rgba(13, 13, 13, 0.18));
+  filter: drop-shadow(4px 4px 0 rgba(13, 13, 13, 0.22));
+}
+
+html[data-theme="dark"] .gradient-text {
+  filter: drop-shadow(4px 4px 0 rgba(245, 209, 13, 0.16));
 }
 
 .soft-text {
@@ -129,38 +194,46 @@ body::after {
   color: var(--text-soft);
 }
 
-html[data-theme="dark"] .soft-text {
-  color: #e7ddb8;
-}
-
-html[data-theme="dark"] .comic-input::placeholder {
-  color: rgba(231, 221, 184, 0.78);
-}
-
-html[data-theme="dark"] .comic-button-outline {
-  color: #f6f1d6;
-}
-
-html[data-theme="dark"] .comic-toggle__label {
-  color: #f6f1d6;
+.mono-label {
+  font-family: var(--font-mono), monospace;
 }
 
 .comic-button {
-  @apply inline-flex items-center gap-2 px-6 py-3 font-black uppercase tracking-[0.14em] transition;
+  @apply inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold uppercase tracking-[0.12em] transition;
+  font-family: var(--font-mono), monospace;
   background: var(--accent-main);
-  border: 4px solid var(--accent-border);
+  border: 3px solid var(--accent-border);
   color: var(--accent-ink);
   border-radius: 0;
-  box-shadow: 6px 6px 0 var(--shadow-accent);
+  box-shadow: 5px 5px 0 var(--shadow-accent);
+  min-height: 44px;
 }
 
 .comic-button-outline {
-  @apply inline-flex items-center gap-2 px-6 py-3 font-black uppercase tracking-[0.14em] transition;
+  @apply inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold uppercase tracking-[0.12em] transition;
+  font-family: var(--font-mono), monospace;
   background: var(--panel-main);
-  border: 4px solid var(--ink-strong);
+  border: 3px solid var(--ink-strong);
   color: var(--text-main);
   border-radius: 0;
-  box-shadow: 6px 6px 0 var(--shadow-accent);
+  box-shadow: 5px 5px 0 var(--shadow-accent);
+  min-height: 44px;
+}
+
+.comic-button-dark {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold uppercase tracking-[0.12em] transition;
+  font-family: var(--font-mono), monospace;
+  background: var(--ink-strong);
+  border: 3px solid var(--ink-strong);
+  color: var(--panel-main);
+  border-radius: 0;
+  box-shadow: 5px 5px 0 var(--accent-main);
+  min-height: 44px;
+}
+
+html[data-theme="dark"] .comic-button-dark {
+  color: #111111;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.85);
 }
 
 .comic-icon-button {
@@ -169,55 +242,104 @@ html[data-theme="dark"] .comic-toggle__label {
   border: 3px solid var(--ink-strong);
   color: var(--text-main);
   border-radius: 0;
-  box-shadow: 5px 5px 0 var(--shadow-accent);
+  box-shadow: 4px 4px 0 var(--shadow-accent);
+}
+
+.comic-chip {
+  @apply inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em];
+  font-family: var(--font-mono), monospace;
+  border: 2px solid var(--ink-strong);
+  background: var(--card-alt);
+  color: var(--text-main);
 }
 
 .comic-input {
-  @apply px-4 py-3 outline-none transition;
+  @apply w-full px-4 py-3 text-sm outline-none transition sm:text-base;
   border: 3px solid var(--ink-strong);
-  background: color-mix(in srgb, var(--card-alt) 84%, transparent);
+  background: color-mix(in srgb, var(--card-alt) 92%, transparent);
   color: var(--text-main);
   border-radius: 0;
-  box-shadow: 6px 6px 0 color-mix(in srgb, var(--shadow-accent) 85%, transparent);
+  box-shadow: 5px 5px 0 color-mix(in srgb, var(--shadow-accent) 90%, transparent);
 }
 
 .comic-input::placeholder {
-  color: color-mix(in srgb, var(--text-soft) 80%, transparent);
+  color: color-mix(in srgb, var(--text-soft) 72%, transparent);
 }
 
 .comic-input:focus {
-  background: color-mix(in srgb, var(--panel-main) 96%, transparent);
+  background: var(--card-alt);
   transform: translate(-2px, -2px);
   box-shadow:
-    8px 8px 0 color-mix(in srgb, var(--shadow-accent) 88%, transparent),
-    0 0 0 4px color-mix(in srgb, var(--accent-cool) 22%, transparent);
+    7px 7px 0 var(--shadow-accent),
+    0 0 0 3px color-mix(in srgb, var(--accent-cool) 45%, transparent);
+  outline: none;
 }
 
-.comic-toggle {
-  @apply inline-flex items-center gap-2 px-3 py-2 font-black uppercase transition;
-  border: 4px solid var(--ink-strong);
+/* Zero-flicker CSS-driven theme toggle icons */
+.theme-toggle-btn {
+  @apply inline-flex h-10 shrink-0 items-center justify-center gap-2 px-3 text-xs font-bold uppercase tracking-[0.12em] transition;
+  font-family: var(--font-mono), monospace;
+  border: 3px solid var(--ink-strong);
   background: var(--panel-main);
   color: var(--text-main);
-  border-radius: 0;
-  box-shadow: 6px 6px 0 var(--shadow-accent);
+  box-shadow: 4px 4px 0 var(--shadow-accent);
 }
 
-.comic-toggle:hover {
-  transform: translate(-2px, -2px);
+.theme-icon-light,
+.theme-label-light {
+  display: none;
 }
 
-.comic-toggle__icon {
-  @apply inline-flex h-8 w-8 items-center justify-center text-base;
-  background: var(--accent-main);
-  color: var(--accent-ink);
-  border: 2px solid var(--accent-border);
-  border-radius: 0;
+.theme-label-dark {
+  display: none;
 }
 
-.comic-toggle__label {
-  @apply text-xs uppercase tracking-[0.24em];
+@media (min-width: 640px) {
+  .theme-label-dark {
+    display: inline;
+  }
 }
 
+html[data-theme="dark"] .theme-icon-light {
+  display: inline-flex;
+}
+
+html[data-theme="dark"] .theme-icon-dark,
+html[data-theme="dark"] .theme-label-dark {
+  display: none;
+}
+
+html[data-theme="dark"] .theme-label-light {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  html[data-theme="dark"] .theme-label-light {
+    display: inline;
+  }
+}
+
+/* Marquee strip */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 32s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* AOS base transitions */
 [data-aos] {
   pointer-events: auto;
   transition-property: opacity, transform;
@@ -228,45 +350,34 @@ html[data-theme="dark"] .comic-toggle__label {
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-[data-aos="fade-up"]:not(.aos-animate) {
-  opacity: 0;
-  transform: translate3d(0, 18px, 0);
-}
-
-[data-aos="fade-down"]:not(.aos-animate) {
-  opacity: 0;
-  transform: translate3d(0, -18px, 0);
-}
-
-[data-aos="fade-up"].aos-animate,
-[data-aos="fade-down"].aos-animate {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
 @media (hover: hover) {
+  .brutal-card:hover,
   .glass-card:hover {
-    transform: translate(-6px, -6px);
-    box-shadow: 16px 16px 0 var(--shadow-accent);
-    background: linear-gradient(180deg, color-mix(in srgb, var(--panel-main) 90%, var(--accent-main) 10%) 0%, color-mix(in srgb, var(--card-alt) 88%, white 12%) 100%);
+    transform: translate(-4px, -4px);
+    box-shadow: 12px 12px 0 var(--shadow-accent);
   }
 
-  .comic-button:hover {
-    transform: translate(-3px, -3px);
-    box-shadow: 10px 10px 0 var(--shadow-accent);
+  .comic-button:hover,
+  .comic-button-dark:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 var(--shadow-accent);
   }
 
   .comic-button-outline:hover {
-    transform: translate(-3px, -3px);
-    background: var(--accent-pop);
-    color: #fff8ef;
-    box-shadow: 10px 10px 0 var(--shadow-accent);
-  }
-
-  .comic-icon-button:hover {
-    transform: translate(-3px, -3px);
+    transform: translate(-2px, -2px);
     background: var(--accent-main);
     color: var(--accent-ink);
+    border-color: var(--accent-border);
+    box-shadow: 8px 8px 0 var(--shadow-accent);
+  }
+
+  .comic-icon-button:hover,
+  .theme-toggle-btn:hover {
+    transform: translate(-2px, -2px);
+    background: var(--accent-main);
+    color: var(--accent-ink);
+    border-color: var(--accent-border);
+    box-shadow: 6px 6px 0 var(--shadow-accent);
   }
 }
 
@@ -275,35 +386,51 @@ html[data-theme="dark"] .comic-toggle__label {
     background-size: 30px 30px;
   }
 
-  .glass-card,
-  .comic-button,
-  .comic-button-outline,
-  .comic-input,
-  .comic-toggle,
-  .comic-icon-button {
-    box-shadow: 6px 6px 0 var(--shadow-accent);
+  .brutal-card,
+  .brutal-card-static,
+  .glass-card {
+    box-shadow: 5px 5px 0 var(--shadow-accent);
   }
 
   .section-title {
-    font-size: 2.15rem;
-    line-height: 0.98;
-    letter-spacing: 0.03em;
+    font-size: 2rem;
+    line-height: 1.04;
     text-shadow: 3px 3px 0 var(--accent-main);
   }
 
+  html[data-theme="dark"] .section-title {
+    text-shadow: 3px 3px 0 rgba(245, 209, 13, 0.35);
+  }
+
   .section-kicker {
-    letter-spacing: 0.18em;
+    letter-spacing: 0.14em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 
-  .comic-button,
-  .comic-button-outline {
-    width: 100%;
-    justify-content: center;
-    padding-inline: 1rem;
-    letter-spacing: 0.1em;
+  .marquee-track {
+    animation: none;
   }
 
-  .comic-toggle__label {
-    letter-spacing: 0.16em;
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+.reduced-motion [data-aos] {
+  opacity: 1 !important;
+  transform: none !important;
 }

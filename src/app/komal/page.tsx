@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import AOS from "aos";
 import { Playfair_Display, Inter } from "next/font/google";
 import SecretFile from "@/components/rakhi/SecretFile";
 import Hero from "@/components/rakhi/Hero";
@@ -27,6 +28,11 @@ export default function KomalPage() {
       setIsOpen(true);
       setIsTransitioning(false);
       window.scrollTo(0, 0);
+      window.setTimeout(() => {
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          AOS.refreshHard();
+        }
+      }, 150);
     }, 800);
   };
 

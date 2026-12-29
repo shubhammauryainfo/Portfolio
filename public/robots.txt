@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /komal
+Disallow: /thankyou
+Disallow: /api/
+
+Sitemap: https://shubhammaurya.tech/sitemap.xml
