@@ -552,6 +552,13 @@ export const education: EducationItem[] = [
     institution: "Abhinav College of Arts, Science and Commerce",
     period: "2023 – 2026",
     detail: "CGPA: 9.05 / 10"
+  },
+  {
+    degree: "Senior Secondary (XII), Science",
+    institution:
+      "Kiran Patil Jr College, Nallasopara · Maharashtra State Board of Secondary and Higher Secondary Education",
+    period: "2023",
+    detail: "Percentage: 62.80%"
   }
 ];
 
